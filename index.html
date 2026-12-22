@@ -43,7 +43,7 @@ button{background:#fff8e8;color:#1f2554;cursor:pointer}
       key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     } catch { return wantKey('This link is missing a piece. Paste the full link you were given.'); }
     let data;
-    try { data = await load('page.bin'); }
+    try { data = await load('page.bin?v=e824a60795'); }
     catch { return wantKey('The letters could not be loaded. Check your connection and try again.'); }
     try { page = await open(key, data); }
     catch { return wantKey('That key does not fit. Paste the full link you were given.'); }
@@ -59,7 +59,7 @@ button{background:#fff8e8;color:#1f2554;cursor:pointer}
       else found.push([name, URL.createObjectURL(new Blob([bytes], {type}))]);
     }
     for (const [name, url] of found) html = html.split(name).join(url);
-    window.songReady = load('song.bin').then(song => open(key, song)).then(song => {
+    window.songReady = load('song.bin?v=a065a7e576').then(song => open(key, song)).then(song => {
       const audio = document.getElementById('audio');
       if (audio) audio.src = URL.createObjectURL(new Blob([song], {type:'audio/mpeg'}));
     });
